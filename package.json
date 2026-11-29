@@ -66,7 +66,7 @@
     "use-local-utility": "pnpm run prepare-local-utility"
   },
   "dependencies": {
-    "@alextheman/utility": "5.34.0",
+    "@alextheman/utility": "5.35.0",
     "@inquirer/prompts": "8.8.1",
     "axios": "1.21.1",
     "boxen": "9.0.0",
@@ -113,4 +113,3 @@
     "node": ">=22.3.0"
   }
 }
-

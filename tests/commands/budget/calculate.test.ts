@@ -10,6 +10,9 @@ import path from "node:path";
 import setDirectory from "tests/helpers/setDirectory";
 import alexCLineTestClient from "tests/testClients/alexCLineTestClient";
 
+import { parseBudgetJson } from "src/models/budget/BudgetJson";
+import readJsonFile from "src/utility/fileSystem/readJsonFile";
+
 describe("budget calculate", () => {
   test("Generates a CSV with the correct calculations", async () => {
     await temporaryDirectoryTask(async (temporaryPath) => {
@@ -32,6 +35,24 @@ describe("budget calculate", () => {
 
       expect(report["Total expenditure"]).toBe(850);
       expect(report["Total savings"]).toBe(2250);
+    });
+  });
+  test("Generates a JSON with the correct calculations", async () => {
+    await temporaryDirectoryTask(async (temporaryPath) => {
+      const testClient = alexCLineTestClient(setDirectory(temporaryPath));
+      await testClient`budget calculate --salary 3000 --balance-forward 100 --expense ${"AWS=100"} --expense ${"Captain Kevin's next adventure=250"} --expense ${"Concert to promote Lexicon=500"} --output budget.json`;
+
+      const report = parseBudgetJson(await readJsonFile(path.join(temporaryPath, "budget.json")));
+
+      expect(report.salary).toBe("3000.00");
+      expect(report.balanceForward).toBe("100.00");
+
+      expect(report.expenses.AWS).toBe("100.00");
+      expect(report.expenses["Captain Kevin's next adventure"]).toBe("250.00");
+      expect(report.expenses["Concert to promote Lexicon"]).toBe("500.00");
+
+      expect(report.totals.expenditure).toBe("850.00");
+      expect(report.totals.savings).toBe("2250.00");
     });
   });
   test("Accounts for expenses in the global configuration, prioritising the CLI expense", async () => {

@@ -2,15 +2,22 @@ import type { Command } from "commander";
 
 import type { BudgetInputs } from "src/services/budget/BudgetInputs";
 
-import { az } from "@alextheman/utility";
+import { az, isOneOf } from "@alextheman/utility";
 import Decimal from "decimal.js";
+import z from "zod";
 
 import path from "node:path";
 
 import createBudgetCsv from "src/services/budget/createBudgetCsv";
+import createBudgetJson from "src/services/budget/createBudgetJson";
 import loadExpenses from "src/services/budget/loadExpenses";
 import logBudget from "src/services/budget/logBudget";
 import UserError from "src/utility/errors/UserError";
+
+const ALLOWED_FILE_EXTENSIONS = [".csv", ".json"] as const;
+const allowedFileList = ALLOWED_FILE_EXTENSIONS.map((extension) => {
+  return `\`${extension}\``;
+}).join(", ");
 
 function budgetCalculate(program: Command) {
   program
@@ -82,10 +89,13 @@ function budgetCalculate(program: Command) {
     )
     .option(
       "-o, --output <path>",
-      "The file path to output the results to. Must be a CSV file for now.",
+      `The file path to output the results to. Must have a file extension of one of the following: ${allowedFileList}.`,
       (rawValue) => {
-        if (path.extname(rawValue) !== ".csv") {
-          throw new UserError("NOT_A_CSV", "The output path must be a CSV file.");
+        if (!isOneOf(ALLOWED_FILE_EXTENSIONS, path.extname(rawValue))) {
+          throw new UserError(
+            "INVALID_FILE_EXTENSION",
+            `The output path must be one of ${allowedFileList}`,
+          );
         }
 
         return rawValue;
@@ -104,7 +114,21 @@ function budgetCalculate(program: Command) {
       logBudget(inputs);
 
       if (output !== undefined) {
-        await createBudgetCsv(inputs, output);
+        const fileExtension = az.with(z.enum(ALLOWED_FILE_EXTENSIONS)).parse(path.extname(output));
+
+        switch (fileExtension) {
+          case ".csv": {
+            await createBudgetCsv(inputs, output);
+            break;
+          }
+          case ".json": {
+            await createBudgetJson(inputs, output);
+            break;
+          }
+          default: {
+            throw fileExtension satisfies never;
+          }
+        }
       }
     });
 }
