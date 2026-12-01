@@ -12,7 +12,7 @@ email = "alex.man03888@gmail.com"
 
 [dependency-groups]
 dev = [
-  "pyproject-fmt==2.31.2",
+  "pyproject-fmt==2.31.3",
   "zizmor==1.33.1",
 ]
 
