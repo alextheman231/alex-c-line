@@ -6,3 +6,6 @@ minimumReleaseAgeExclude:
   - "@alextheman/*"
   - alex-c-line
   - "alextheman231/github-actions/*"
+permissions:
+  tsdown:
+    skills: false
