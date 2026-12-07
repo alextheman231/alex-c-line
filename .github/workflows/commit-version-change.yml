@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@0b57250b2e91ab1fff3a5b65deae7ea25a19b824 # v14.9.1
+    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       version-type: major
       node-version: 26
@@ -25,7 +25,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@0b57250b2e91ab1fff3a5b65deae7ea25a19b824 # v14.9.1
+    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       version-type: minor
       node-version: 26
@@ -37,7 +37,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@0b57250b2e91ab1fff3a5b65deae7ea25a19b824 # v14.9.1
+    uses: alextheman231/github-actions/.github/workflows/commit-version-change.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       version-type: patch
       node-version: 26
