@@ -8,7 +8,7 @@ jobs:
   check-labels:
     permissions:
       pull-requests: read
-    uses: alextheman231/github-actions/.github/workflows/check-labels.yml@0b57250b2e91ab1fff3a5b65deae7ea25a19b824 # v14.9.1
+    uses: alextheman231/github-actions/.github/workflows/check-labels.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       pull-request-number: ${{ github.event.pull_request.number }}
       CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
