@@ -149,14 +149,21 @@ async function getLicenseCheck(): Promise<string> {
   }
 
   return normaliseIndents`
-    
-    ### Summary
+    <details open>
+      <summary>Summary</summary>
+      
+      ### Summary
 
-    ${summary}
+      ${summary}
+    </details>
 
-    ### Requires Review
+    <details open>
+      <summary>Requires Review</summary>
+      
+      ### Requires Review
 
-    ${invalidSummary}
+      ${invalidSummary}
+    </details>
   `;
 }
 
