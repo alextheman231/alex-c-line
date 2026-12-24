@@ -128,13 +128,21 @@ async function getSecurityAudit(): Promise<string> {
     );
 
   return normaliseIndents`
-    ### Summary
+    <details open>
+      <summary>Summary</summary>
     
-    ${summaryList}
+      ### Summary
+    
+      ${summaryList}
+    </details>
 
-    ### Audit Results
+    <details open>
+      <summary>Audit Results</summary>
+    
+      ### Audit Results
 
-    ${auditTable}
+      ${auditTable}
+    </details>
   `;
 }
 
