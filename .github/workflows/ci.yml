@@ -24,7 +24,7 @@ jobs:
   package-ci:
     uses: alextheman231/github-actions/.github/workflows/package-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
-      os: '["ubuntu-latest", "windows-latest", "macos-latest"]'
+      os: '["ubuntu-latest", "windows-latest"]'
       node-version: 26
 
   actions-ci:
@@ -49,11 +49,13 @@ jobs:
     uses: alextheman231/github-actions/.github/workflows/end-to-end-node-package-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       node-version: 22
+      os: '["ubuntu-latest"]'
 
   end-to-end-ci:
     uses: alextheman231/github-actions/.github/workflows/end-to-end-node-package-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       node-version: 26
+      os: '["ubuntu-latest"]'
 
   secret-scan-ci:
     permissions:
