@@ -6,6 +6,7 @@ import { DataError } from "@alextheman/utility/v6";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import getDeprecatedDependencies from "src/cli/commands/internal/dependency-audit/helpers/getDeprecatedDependencies";
 import getLicenseCheck from "src/cli/commands/internal/dependency-audit/helpers/getLicenseCheck";
 import getOutdatedDependencies from "src/cli/commands/internal/dependency-audit/helpers/getOutdatedDependencies";
 import getPeerCheck from "src/cli/commands/internal/dependency-audit/helpers/getPeerCheck";
@@ -20,6 +21,7 @@ function internalDependencyAudit(program: Command) {
       const securityAudit = await getSecurityAudit();
       const peerCheckResult = await getPeerCheck();
       const outdatedDependencies = await getOutdatedDependencies();
+      const deprecatedDependencies = await getDeprecatedDependencies();
       const licenseCheck = await getLicenseCheck();
 
       const content = normaliseIndents`
@@ -36,6 +38,10 @@ function internalDependencyAudit(program: Command) {
         ## Outdated Dependencies
 
         ${outdatedDependencies}
+
+        ## Deprecated Dependencies
+
+        ${deprecatedDependencies}
 
         ## Licenses
 
