@@ -131,15 +131,11 @@ async function getSecurityAudit(): Promise<string> {
     <details open>
       <summary>Summary</summary>
     
-      ### Summary
-    
       ${summaryList}
     </details>
 
     <details open>
       <summary>Audit Results</summary>
-    
-      ### Audit Results
 
       ${auditTable}
     </details>
