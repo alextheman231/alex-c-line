@@ -8,13 +8,12 @@ import path from "node:path";
 import { DependencyGroup } from "src/configs";
 import ALEX_C_LINE_PACKAGE_ROOT from "src/utility/constants/ALEX_C_LINE_PACKAGE_ROOT";
 import ProgramError from "src/utility/errors/ProgramError";
-import maybeFormatStringAsVersionNumber from "src/utility/miscellaneous/maybeFormatStringAsVersionNumber";
 
 const pnpmOutdatedSchema = z.record(
   z.string(),
   z.object({
-    current: z.string().transform(maybeFormatStringAsVersionNumber),
-    latest: z.string().transform(maybeFormatStringAsVersionNumber),
+    current: az.versionNumber(),
+    latest: az.versionNumber(),
     isDeprecated: z.boolean(),
     dependencyType: z.enum(DependencyGroup),
   }),
@@ -58,8 +57,8 @@ async function getOutdatedDependencies(): Promise<string> {
       .map(([packageName, data]) => {
         return tableRowTemplate
           .replace("{{packageName}}", escapeHTML(packageName))
-          .replace("{{currentVersion}}", escapeHTML(data.current))
-          .replace("{{latestVersion}}", escapeHTML(data.latest))
+          .replace("{{currentVersion}}", escapeHTML(data.current.toString()))
+          .replace("{{latestVersion}}", escapeHTML(data.latest.toString()))
           .replace("{{isDeprecated}}", data.isDeprecated ? "Yes" : "No")
           .replace("{{dependencyGroup}}", escapeHTML(data.dependencyType));
       })

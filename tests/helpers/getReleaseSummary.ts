@@ -1,5 +1,7 @@
 import type { VersionNumber } from "@alextheman/utility";
 
+import { DataError } from "@alextheman/utility/v6";
+
 export function getMajorReleaseSummary(projectName: string) {
   return `This is a new major release of the \`${projectName}\` package. It has the potential to introduce breaking changes that may require a large amount of refactoring. Please read the description of changes and migration notes below for more information.`;
 }
@@ -13,6 +15,13 @@ export function getPatchReleaseSummary(projectName: string) {
 }
 
 function getReleaseSummary(projectName: string, version: VersionNumber) {
+  if (version.type === "pre-release") {
+    throw new DataError(
+      { type: version.type },
+      "UNSUPPORTED_VERSION_TYPE",
+      "The release notes do not yet support pre-release versions.",
+    );
+  }
   return {
     major: getMajorReleaseSummary(projectName),
     minor: getMinorReleaseSummary(projectName),
