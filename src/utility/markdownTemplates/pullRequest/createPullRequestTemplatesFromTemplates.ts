@@ -1,7 +1,6 @@
 import type { TemplatePullRequestConfig } from "src/configs";
 
-import { az } from "@alextheman/utility";
-import { DataError } from "@alextheman/utility/v6";
+import { az, DataError } from "@alextheman/utility";
 import matter from "gray-matter";
 import z from "zod";
 

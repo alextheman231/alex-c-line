@@ -1,7 +1,6 @@
 import type { Command } from "commander";
 
-import { normaliseIndents } from "@alextheman/utility";
-import { DataError } from "@alextheman/utility/v6";
+import { normaliseIndents, DataError } from "@alextheman/utility";
 import { ExecaError } from "execa";
 
 import ERROR_PREFIX from "src/utility/constants/ERROR_PREFIX";

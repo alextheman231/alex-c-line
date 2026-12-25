@@ -1,8 +1,7 @@
 import type z from "zod";
 import type { ZodType } from "zod";
 
-import { az } from "@alextheman/utility";
-import { DataError } from "@alextheman/utility/v6";
+import { az, DataError } from "@alextheman/utility";
 
 import convertDataErrorToProgramError from "src/utility/errors/convertDataErrorToProgramError";
 

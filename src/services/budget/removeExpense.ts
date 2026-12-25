@@ -1,5 +1,4 @@
-import { omitProperties } from "@alextheman/utility";
-import { DataError } from "@alextheman/utility/v6";
+import { omitProperties, DataError } from "@alextheman/utility";
 
 import loadAlexCLineGlobalConfig from "src/services/configs/loadAlexCLineGlobalConfig";
 import upsertAlexCLineGlobalConfig from "src/services/configs/upsertAlexCLineGlobalConfig";

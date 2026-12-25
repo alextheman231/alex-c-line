@@ -1,8 +1,7 @@
 import type { Command } from "commander";
 
-import { az, removeUndefinedFromObject } from "@alextheman/utility";
+import { az, removeUndefinedFromObject, DataError } from "@alextheman/utility";
 import { getPackageJsonContents } from "@alextheman/utility/internal";
-import { DataError } from "@alextheman/utility/v6";
 import z from "zod";
 
 import { mkdir, writeFile } from "node:fs/promises";

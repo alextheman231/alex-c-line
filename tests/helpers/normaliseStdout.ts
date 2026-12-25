@@ -1,4 +1,4 @@
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 
 function normaliseStdout(
   stdout: string | Array<string> | Array<unknown> | Uint8Array | undefined | null,

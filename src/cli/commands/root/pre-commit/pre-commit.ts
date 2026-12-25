@@ -1,8 +1,7 @@
 import type { Command } from "commander";
 
-import { az } from "@alextheman/utility";
+import { az, DataError } from "@alextheman/utility";
 import { PackageManager } from "@alextheman/utility/internal";
-import { DataError } from "@alextheman/utility/v6";
 import { execa } from "execa";
 import z from "zod";
 

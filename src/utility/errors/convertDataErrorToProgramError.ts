@@ -1,4 +1,4 @@
-import type { DataError } from "@alextheman/utility/v6";
+import type { DataError } from "@alextheman/utility";
 
 import ProgramError from "src/utility/errors/ProgramError";
 

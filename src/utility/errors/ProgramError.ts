@@ -1,7 +1,6 @@
-import type { ExpectErrorOptions } from "@alextheman/utility/v6";
+import type { ExpectErrorOptions } from "@alextheman/utility";
 
-import { containsKeys } from "@alextheman/utility";
-import { checkCaughtError, CodeError } from "@alextheman/utility/v6";
+import { containsKeys, checkCaughtError, CodeError } from "@alextheman/utility";
 
 class ProgramError<ErrorCode extends string = string> extends CodeError<ErrorCode> {
   public exitCode: number;

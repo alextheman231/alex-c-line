@@ -1,5 +1,4 @@
-import { parseBoolean } from "@alextheman/utility";
-import { DataError } from "@alextheman/utility/v6";
+import { parseBoolean, DataError } from "@alextheman/utility";
 
 function parseBooleanArgument(value: string): boolean {
   try {

@@ -1,5 +1,4 @@
-import { az } from "@alextheman/utility";
-import { DataError } from "@alextheman/utility/v6";
+import { az, DataError } from "@alextheman/utility";
 import z from "zod";
 
 import getMarkdownBlock from "src/utility/markdownTemplates/getMarkdownBlock";
