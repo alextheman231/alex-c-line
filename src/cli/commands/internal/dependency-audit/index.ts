@@ -33,27 +33,15 @@ function internalDependencyAudit(program: Command) {
 
         ## Peer Dependency Check
 
-        <details open>
-          <summary>Results</summary>  
-
-          ${peerCheckResult}
-        </details>
+        ${peerCheckResult}
 
         ## Outdated Dependencies
-
-        <details open>
-          <summary>Results</summary>
         
-          ${outdatedDependencies}
-        </details>
-
+        ${outdatedDependencies}
+        
         ## Deprecated Dependencies
 
-        <details open>
-          <summary>Results</summary>
-
-          ${deprecatedDependencies}
-        </details>
+        ${deprecatedDependencies}
 
         ## Licenses
 
