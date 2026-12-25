@@ -1,4 +1,4 @@
-import { assertNotUndefined, az, escapeHTML } from "@alextheman/utility";
+import { assertNotUndefined, az, escapeHTML, normaliseIndents } from "@alextheman/utility";
 import { execa } from "execa";
 import z from "zod";
 
@@ -32,7 +32,9 @@ async function getOutdatedDependencies(): Promise<string> {
 
   const outdatedDependencies = parseOutdated(JSON.parse(stdout.trim()));
 
-  if (Object.keys(outdatedDependencies).length === 0) {
+  const totalOutdated = Object.keys(outdatedDependencies).length;
+
+  if (totalOutdated === 0) {
     return "No outdated dependencies found.";
   }
 
@@ -49,7 +51,7 @@ async function getOutdatedDependencies(): Promise<string> {
     "utf-8",
   );
 
-  return tableTemplate.replace(
+  const table = tableTemplate.replace(
     "{{tableRows}}",
     Object.entries(outdatedDependencies)
       .map(([packageName, data]) => {
@@ -62,6 +64,14 @@ async function getOutdatedDependencies(): Promise<string> {
       })
       .join("\n"),
   );
+
+  return normaliseIndents`
+    <details open>
+      <summary>Total: ${totalOutdated}</summary>
+
+      ${table}
+    </details>
+  `;
 }
 
 export default getOutdatedDependencies;

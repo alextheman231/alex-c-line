@@ -112,30 +112,21 @@ async function getSecurityAudit(): Promise<string> {
       .join("\n"),
   );
 
-  const summaryListTemplate = await readFile(
-    path.join(auditTemplatesPath, "summary.html"),
-    "utf-8",
-  );
-
-  const summaryList = summaryListTemplate
-    .replace("{{info}}", escapeHTML(securityAudit.metadata.vulnerabilities.info.toString()))
-    .replace("{{low}}", escapeHTML(securityAudit.metadata.vulnerabilities.low.toString()))
-    .replace("{{moderate}}", escapeHTML(securityAudit.metadata.vulnerabilities.moderate.toString()))
-    .replace("{{high}}", escapeHTML(securityAudit.metadata.vulnerabilities.high.toString()))
-    .replace(
-      "{{critical}}",
-      escapeHTML(securityAudit.metadata.vulnerabilities.critical.toString()),
-    );
+  const summaryList = Object.entries({
+    Critical: securityAudit.metadata.vulnerabilities.critical.toString(),
+    High: securityAudit.metadata.vulnerabilities.high,
+    Moderate: securityAudit.metadata.vulnerabilities.moderate,
+    Low: securityAudit.metadata.vulnerabilities.low,
+    Info: securityAudit.metadata.vulnerabilities.info,
+  })
+    .map(([severity, count]) => {
+      return `${severity}: ${escapeHTML(count.toString())}`;
+    })
+    .join(", ");
 
   return normaliseIndents`
     <details open>
-      <summary>Summary</summary>
-    
-      ${summaryList}
-    </details>
-
-    <details open>
-      <summary>Audit Results</summary>
+      <summary>${summaryList}</summary>
 
       ${auditTable}
     </details>

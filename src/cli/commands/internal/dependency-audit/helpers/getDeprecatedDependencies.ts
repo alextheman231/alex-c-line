@@ -1,4 +1,4 @@
-import { assertNotUndefined, az, escapeHTML, isOneOf } from "@alextheman/utility";
+import { assertNotUndefined, az, escapeHTML, isOneOf, normaliseIndents } from "@alextheman/utility";
 import { execa } from "execa";
 import z from "zod";
 
@@ -48,7 +48,7 @@ async function getDeprecatedDependencies(): Promise<string> {
     "utf-8",
   );
 
-  return tableTemplate.replace(
+  const table = tableTemplate.replace(
     "{{tableRows}}",
     deprecatedDependencies
       .map((data) => {
@@ -60,6 +60,14 @@ async function getDeprecatedDependencies(): Promise<string> {
       })
       .join("\n"),
   );
+
+  return normaliseIndents`
+    <details open>
+        <summary>Total: ${deprecatedDependencies.length}</summary>
+
+        ${table}
+    </details>
+  `;
 }
 
 export default getDeprecatedDependencies;

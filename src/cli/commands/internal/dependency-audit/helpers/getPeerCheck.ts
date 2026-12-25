@@ -1,4 +1,4 @@
-import { assertNotUndefined, az, escapeHTML } from "@alextheman/utility";
+import { assertNotUndefined, az, escapeHTML, normaliseIndents } from "@alextheman/utility";
 import { execa } from "execa";
 import z from "zod";
 
@@ -59,7 +59,9 @@ async function getPeerCheck(): Promise<string> {
     "utf-8",
   );
 
-  if (Object.keys(peerCheck["."].bad).length === 0) {
+  const totalPeerIssues = Object.keys(peerCheck["."].bad).length;
+
+  if (totalPeerIssues === 0) {
     return "No peer dependency issues found";
   }
 
@@ -85,7 +87,13 @@ async function getPeerCheck(): Promise<string> {
       .join("\n"),
   );
 
-  return peerCheckTable;
+  return normaliseIndents`
+    <details open>
+      <summary>Total: ${totalPeerIssues}</summary>
+      
+      ${peerCheckTable}
+    </details>
+  `;
 }
 
 export default getPeerCheck;
