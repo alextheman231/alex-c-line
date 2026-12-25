@@ -8,7 +8,6 @@ import path from "node:path";
 import ALEX_C_LINE_PACKAGE_ROOT from "src/utility/constants/ALEX_C_LINE_PACKAGE_ROOT";
 import ProgramError from "src/utility/errors/ProgramError";
 import isValidLicense from "src/utility/licenses/isValidLicense";
-import maybeFormatStringAsVersionNumber from "src/utility/miscellaneous/maybeFormatStringAsVersionNumber";
 
 // TODO: Allow this to be configurable by alex-c-line.config.js
 const ALLOWED_LICENSES = [
@@ -30,7 +29,7 @@ const pnpmLicensesSchema = z.record(
   z.array(
     z.object({
       name: z.string(),
-      versions: z.array(z.string().transform(maybeFormatStringAsVersionNumber)),
+      versions: z.array(az.versionNumber()),
     }),
   ),
 );
@@ -138,7 +137,7 @@ async function getLicenseCheck(): Promise<string> {
                     return item.versions.map((version) => {
                       return invalidLicensesListItemTemplate
                         .replace("{{name}}", escapeHTML(item.name))
-                        .replace("{{version}}", escapeHTML(version));
+                        .replace("{{version}}", escapeHTML(version.toString()));
                     });
                   })
                   .join(""),

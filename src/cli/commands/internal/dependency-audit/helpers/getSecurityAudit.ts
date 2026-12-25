@@ -9,7 +9,6 @@ import path from "node:path";
 
 import ALEX_C_LINE_PACKAGE_ROOT from "src/utility/constants/ALEX_C_LINE_PACKAGE_ROOT";
 import ProgramError from "src/utility/errors/ProgramError";
-import maybeFormatStringAsVersionNumber from "src/utility/miscellaneous/maybeFormatStringAsVersionNumber";
 
 const AuditSeverity = {
   INFO: "info",
@@ -27,7 +26,7 @@ const auditSchema = z.object({
       title: z.string(),
       findings: z.array(
         z.object({
-          version: z.string().transform(maybeFormatStringAsVersionNumber), // In case it may be pre-release
+          version: az.versionNumber(),
           paths: z.array(z.string()),
         }),
       ),
@@ -134,7 +133,7 @@ async function getSecurityAudit(): Promise<string> {
                   .replaceAll("{{count}}", escapeHTML(finding.paths.length.toString()))
                   .replaceAll("{{s}}", finding.paths.length === 1 ? "" : "s")
                   .replaceAll("{{packageName}}", escapeHTML(data.module_name))
-                  .replaceAll("{{version}}", escapeHTML(finding.version))
+                  .replaceAll("{{version}}", escapeHTML(finding.version.toString()))
                   .replaceAll(
                     "{{listItems}}",
                     finding.paths
