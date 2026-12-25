@@ -24,6 +24,12 @@ const auditSchema = z.object({
     z.string(),
     z.object({
       title: z.string(),
+      findings: z.array(
+        z.object({
+          version: z.string(), // In case it may be pre-release
+          paths: z.array(z.string()),
+        }),
+      ),
       module_name: z.string(),
       vulnerable_versions: z.string(),
       patched_versions: z.string().nullable(),
@@ -79,6 +85,9 @@ async function getSecurityAudit(): Promise<string> {
   const tableTemplate = await readFile(path.join(auditTemplatesPath, "table.html"), "utf-8");
   const tableRowTemplate = await readFile(path.join(auditTemplatesPath, "tableRow.html"), "utf-8");
 
+  const listTemplate = await readFile(path.join(auditTemplatesPath, "list.html"), "utf-8");
+  const listItemTemplate = await readFile(path.join(auditTemplatesPath, "listItem.html"), "utf-8");
+
   if (Object.keys(securityAudit.advisories).length === 0) {
     return "No security issues found";
   }
@@ -101,13 +110,41 @@ async function getSecurityAudit(): Promise<string> {
       )
       .map(([id, data]) => {
         return tableRowTemplate
-          .replace("{{advisoryId}}", escapeHTML(id))
-          .replace("{{severity}}", escapeHTML(data.severity))
-          .replace("{{packageName}}", escapeHTML(data.module_name))
-          .replace("{{title}}", escapeHTML(data.title))
-          .replace("{{affected}}", escapeHTML(data.vulnerable_versions))
-          .replace("{{patched}}", escapeHTML(resolvePatchedVersions(data)))
-          .replace("{{url}}", escapeHTML(data.url));
+          .replaceAll("{{advisoryId}}", escapeHTML(id))
+          .replaceAll("{{severity}}", escapeHTML(data.severity))
+          .replaceAll("{{packageName}}", escapeHTML(data.module_name))
+          .replaceAll("{{title}}", escapeHTML(data.title))
+          .replaceAll("{{affected}}", escapeHTML(data.vulnerable_versions))
+          .replaceAll("{{patched}}", escapeHTML(resolvePatchedVersions(data)))
+          .replaceAll("{{url}}", escapeHTML(data.url))
+          .replaceAll(
+            "{{installed}}",
+            data.findings
+              .map(({ version }) => {
+                return version;
+              })
+              .join(", "),
+          )
+          .replaceAll(
+            "{{paths}}",
+            data.findings
+              .map((finding) => {
+                return listTemplate
+                  .replaceAll("{{count}}", escapeHTML(finding.paths.length.toString()))
+                  .replaceAll("{{s}}", finding.paths.length === 1 ? "" : "s")
+                  .replaceAll("{{packageName}}", escapeHTML(data.module_name))
+                  .replaceAll("{{version}}", escapeHTML(finding.version))
+                  .replaceAll(
+                    "{{listItems}}",
+                    finding.paths
+                      .map((affectedPath) => {
+                        return listItemTemplate.replaceAll("{{path}}", escapeHTML(affectedPath));
+                      })
+                      .join("\n"),
+                  );
+              })
+              .join("\n"),
+          );
       })
       .join("\n"),
   );
