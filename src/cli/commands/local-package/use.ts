@@ -1,8 +1,7 @@
 import type { Command } from "commander";
 
-import { assertNotUndefined, az, omitProperties } from "@alextheman/utility";
+import { assertNotUndefined, az, omitProperties, DataError } from "@alextheman/utility";
 import { getDependenciesFromGroup, getPackageJsonContents } from "@alextheman/utility/internal";
-import { DataError } from "@alextheman/utility/v6";
 import { execa } from "execa";
 import z from "zod";
 

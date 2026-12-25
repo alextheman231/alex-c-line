@@ -2,7 +2,7 @@ import type { OptionalOnCondition } from "@alextheman/utility";
 
 import type { AlexCLineGlobalConfig } from "src/models/configs/AlexCLineGlobalConfig";
 
-import { CodeError } from "@alextheman/utility/v6";
+import { CodeError } from "@alextheman/utility";
 
 import { parseAlexCLineGlobalConfig } from "src/models/configs/AlexCLineGlobalConfig";
 import { ALEX_C_LINE_GLOBAL_CONFIG_PATH } from "src/utility/constants/envPaths";

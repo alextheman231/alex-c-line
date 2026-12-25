@@ -1,8 +1,13 @@
 import type { Command } from "commander";
 
-import { az, normaliseIndents, parseVersionType, VersionNumber } from "@alextheman/utility";
+import {
+  az,
+  normaliseIndents,
+  parseVersionType,
+  VersionNumber,
+  DataError,
+} from "@alextheman/utility";
 import { getPackageJsonContents } from "@alextheman/utility/internal";
-import { DataError } from "@alextheman/utility/v6";
 import z from "zod";
 
 import { mkdir, writeFile } from "node:fs/promises";

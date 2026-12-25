@@ -1,4 +1,4 @@
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";

@@ -66,7 +66,7 @@
     "use-local-utility": "pnpm run prepare-local-utility"
   },
   "dependencies": {
-    "@alextheman/utility": "5.38.0",
+    "@alextheman/utility": "6.0.1",
     "@inquirer/prompts": "10.0.1",
     "axios": "1.22.0",
     "boxen": "9.0.0",
@@ -86,7 +86,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@alextheman/configs": "1.5.4",
+    "@alextheman/configs": "1.5.5",
     "@commander-js/extra-typings": "15.1.0",
     "@faker-js/faker": "10.6.0",
     "@types/eslint": "9.6.1",
@@ -113,4 +113,3 @@
     "node": ">=22.3.0"
   }
 }
-

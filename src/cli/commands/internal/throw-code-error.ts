@@ -1,6 +1,6 @@
 import type { Command } from "commander";
 
-import { CodeError } from "@alextheman/utility/v6";
+import { CodeError } from "@alextheman/utility";
 
 function internalThrowCodeError(program: Command) {
   program

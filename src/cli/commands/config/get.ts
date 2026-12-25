@@ -1,7 +1,6 @@
 import type { Command } from "commander";
 
-import { kebabToCamel } from "@alextheman/utility";
-import { CodeError } from "@alextheman/utility/v6";
+import { kebabToCamel, CodeError } from "@alextheman/utility";
 
 import { parseAlexCLineGlobalConfigKey } from "src/models/configs/AlexCLineGlobalConfig";
 import loadAlexCLineGlobalConfig from "src/services/configs/loadAlexCLineGlobalConfig";

@@ -1,6 +1,6 @@
 import type { VersionNumber } from "@alextheman/utility";
 
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 
 export function getMajorReleaseSummary(projectName: string) {
   return `This is a new major release of the \`${projectName}\` package. It has the potential to introduce breaking changes that may require a large amount of refactoring. Please read the description of changes and migration notes below for more information.`;

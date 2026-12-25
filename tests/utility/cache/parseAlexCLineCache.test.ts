@@ -2,7 +2,7 @@ import type { ZodParsingErrorData } from "@alextheman/utility";
 
 import type { AlexCLineProjectCache } from "src/cache/project/types/AlexCLineProjectCache";
 
-import { DataError } from "@alextheman/utility/v6";
+import { DataError } from "@alextheman/utility";
 import { describe, expect, test } from "vitest";
 
 import parseAlexCLineProjectCache from "src/cache/project/parseAlexCLineProjectCache";
