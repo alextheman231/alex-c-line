@@ -9,6 +9,7 @@ import path from "node:path";
 
 import ALEX_C_LINE_PACKAGE_ROOT from "src/utility/constants/ALEX_C_LINE_PACKAGE_ROOT";
 import ProgramError from "src/utility/errors/ProgramError";
+import maybeFormatStringAsVersionNumber from "src/utility/miscellaneous/maybeFormatStringAsVersionNumber";
 
 const AuditSeverity = {
   INFO: "info",
@@ -26,7 +27,7 @@ const auditSchema = z.object({
       title: z.string(),
       findings: z.array(
         z.object({
-          version: z.string(), // In case it may be pre-release
+          version: z.string().transform(maybeFormatStringAsVersionNumber), // In case it may be pre-release
           paths: z.array(z.string()),
         }),
       ),

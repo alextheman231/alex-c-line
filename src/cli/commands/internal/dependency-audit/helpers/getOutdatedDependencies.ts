@@ -8,12 +8,13 @@ import path from "node:path";
 import { DependencyGroup } from "src/configs";
 import ALEX_C_LINE_PACKAGE_ROOT from "src/utility/constants/ALEX_C_LINE_PACKAGE_ROOT";
 import ProgramError from "src/utility/errors/ProgramError";
+import maybeFormatStringAsVersionNumber from "src/utility/miscellaneous/maybeFormatStringAsVersionNumber";
 
 const pnpmOutdatedSchema = z.record(
   z.string(),
   z.object({
-    current: z.string(),
-    latest: z.string(),
+    current: z.string().transform(maybeFormatStringAsVersionNumber),
+    latest: z.string().transform(maybeFormatStringAsVersionNumber),
     isDeprecated: z.boolean(),
     dependencyType: z.enum(DependencyGroup),
   }),
