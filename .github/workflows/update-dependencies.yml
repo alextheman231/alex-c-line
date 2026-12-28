@@ -11,7 +11,7 @@ permissions:
 jobs:
   update-dependencies:
     if: ${{ github.repository == 'alextheman231/alex-c-line' }}
-    uses: alextheman231/github-actions/.github/workflows/update-dependencies.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
+    uses: alextheman231/github-actions/.github/workflows/update-dependencies.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     secrets:
       APP_PRIVATE_KEY: ${{ secrets.ALEX_UP_BOT_PRIVATE_KEY }}
     with:

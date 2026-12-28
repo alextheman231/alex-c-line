@@ -17,12 +17,12 @@ concurrency:
 
 jobs:
   package-ci-legacy:
-    uses: alextheman231/github-actions/.github/workflows/package-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
+    uses: alextheman231/github-actions/.github/workflows/package-ci.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     with:
       node-version: 22
 
   package-ci:
-    uses: alextheman231/github-actions/.github/workflows/package-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
+    uses: alextheman231/github-actions/.github/workflows/package-ci.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     with:
       os: '["ubuntu-latest", "windows-latest"]'
       node-version: 26
@@ -30,7 +30,7 @@ jobs:
   actions-ci:
     permissions:
       contents: read
-    uses: alextheman231/github-actions/.github/workflows/actions-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
+    uses: alextheman231/github-actions/.github/workflows/actions-ci.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     with:
       CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
     secrets:
@@ -39,20 +39,20 @@ jobs:
   pyproject-ci:
     permissions:
       contents: read
-    uses: alextheman231/github-actions/.github/workflows/pyproject-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
+    uses: alextheman231/github-actions/.github/workflows/pyproject-ci.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     with:
       CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
     secrets:
       APP_PRIVATE_KEY: ${{ secrets.ALEX_UP_BOT_PRIVATE_KEY }}
 
   end-to-end-legacy:
-    uses: alextheman231/github-actions/.github/workflows/end-to-end-node-package-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
+    uses: alextheman231/github-actions/.github/workflows/end-to-end-node-package-ci.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     with:
       node-version: 22
       os: '["ubuntu-latest"]'
 
   end-to-end-ci:
-    uses: alextheman231/github-actions/.github/workflows/end-to-end-node-package-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
+    uses: alextheman231/github-actions/.github/workflows/end-to-end-node-package-ci.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     with:
       node-version: 26
       os: '["ubuntu-latest"]'
@@ -60,7 +60,7 @@ jobs:
   secret-scan-ci:
     permissions:
       contents: read
-    uses: alextheman231/github-actions/.github/workflows/secret-scan-ci.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
+    uses: alextheman231/github-actions/.github/workflows/secret-scan-ci.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     with:
       github-push-before-sha: ${{ github.event.before }}
       github-push-base-sha: ${{ github.event.base_ref }}
