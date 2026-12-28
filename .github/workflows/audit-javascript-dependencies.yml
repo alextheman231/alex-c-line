@@ -15,7 +15,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: alextheman231/github-actions/.github/workflows/audit-javascript-dependencies.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
+    uses: alextheman231/github-actions/.github/workflows/audit-javascript-dependencies.yml@c68d6d5fa5d1e620f38b02d60b9a1a468844f8de # v14.9.4
     with:
       pull-request-number: ${{ github.event.pull_request.number }}
       CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
