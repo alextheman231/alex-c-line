@@ -15,7 +15,7 @@ function isPreRelease(dependencyVersionRange: string) {
   return minimumFromRange !== null && prerelease(minimumFromRange) !== null;
 }
 
-async function noPreReleaseDependencies(): Promise<void> {
+async function noPreReleaseDependencies(ignore: Array<string>): Promise<void> {
   const packageJson = await getPackageJsonContents(process.cwd());
 
   if (packageJson === null) {
@@ -29,11 +29,17 @@ async function noPreReleaseDependencies(): Promise<void> {
   const preReleaseDevDependencies: Record<string, string> = {};
 
   for (const [dependencyName, dependencyVersionRange] of Object.entries(dependencies)) {
+    if (ignore.includes(dependencyName)) {
+      continue;
+    }
     if (isPreRelease(dependencyVersionRange)) {
       preReleaseDependencies[dependencyName] = dependencyVersionRange;
     }
   }
   for (const [dependencyName, dependencyVersionRange] of Object.entries(devDependencies)) {
+    if (ignore.includes(dependencyName)) {
+      continue;
+    }
     if (isPreRelease(dependencyVersionRange)) {
       preReleaseDevDependencies[dependencyName] = dependencyVersionRange;
     }

@@ -11,12 +11,16 @@ export interface PackageDependencies {
 
 function findFileDependencies(
   dependencies: Record<string, string> | undefined,
+  ignore: Array<string>,
 ): Record<string, string> {
   const fileDependencies: Record<string, string> = {};
   if (!dependencies) {
     return {};
   }
   for (const dependency in dependencies) {
+    if (ignore.includes(dependency)) {
+      continue;
+    }
     if (dependencies[dependency].includes("file:")) {
       fileDependencies[dependency] = dependencies[dependency];
     }
@@ -24,7 +28,7 @@ function findFileDependencies(
   return fileDependencies;
 }
 
-async function noFileDependencies() {
+async function noFileDependencies(ignore: Array<string>) {
   console.info("Checking for file dependencies...");
   const packageInfo = await getPackageJsonContents(process.cwd());
 
@@ -32,8 +36,8 @@ async function noFileDependencies() {
   const devDependencies = getDependenciesFromGroup(packageInfo, "devDependencies");
 
   const allFileDependencies: PackageDependencies = {
-    dependencies: findFileDependencies(dependencies),
-    devDependencies: findFileDependencies(devDependencies),
+    dependencies: findFileDependencies(dependencies, ignore),
+    devDependencies: findFileDependencies(devDependencies, ignore),
   };
 
   if (Object.keys(allFileDependencies.dependencies ?? {}).length === 0) {

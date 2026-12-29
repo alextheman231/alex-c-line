@@ -73,4 +73,28 @@ describe("no-pre-release-dependencies", () => {
       });
     },
   );
+  test("Ignores ignored dependencies", async () => {
+    await temporaryDirectoryTask(async (temporaryPath) => {
+      await writeFile(
+        path.join(temporaryPath, "package.json"),
+        stringifyJSON({
+          dependencies: {
+            "@alextheman/utility": "^5.1.0",
+            typedoc: "npm:typedoc-ts7@0.28.21",
+            ignored: "1.2.3-alpha.4",
+          },
+          devDependencies: {
+            eslint: "^10.0.2",
+            ignoredDev: "1.2.3-alpha.4",
+          },
+        }),
+      );
+
+      const testClient = alexCLineTestClient(setDirectory(temporaryPath));
+
+      const { exitCode } =
+        await testClient`package-json check --rules no-pre-release-dependencies --ignore typedoc --ignore ignored --ignore ignoredDev`;
+      expect(exitCode).toBe(0);
+    });
+  });
 });

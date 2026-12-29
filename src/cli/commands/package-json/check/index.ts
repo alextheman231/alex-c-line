@@ -22,12 +22,20 @@ function packageJsonCheck(program: Command) {
       const rawRuleNamesArray = rawRules.split(",");
       return az.with(z.array(z.enum(RuleName))).parse(rawRuleNamesArray);
     })
-    .action(async ({ rules }) => {
+    .option(
+      "--ignore <package>",
+      "The names of the packages you want to ignore in `no-pre-release-dependencies` and `no-file-dependencies`.",
+      (value, previous: Array<string>) => {
+        return [...previous, value];
+      },
+      [],
+    )
+    .action(async ({ rules, ignore }) => {
       if (rules?.includes("no-pre-release-dependencies")) {
-        await noPreReleaseDependencies();
+        await noPreReleaseDependencies(ignore);
       }
       if (rules?.includes("no-file-dependencies")) {
-        await noFileDependencies();
+        await noFileDependencies(ignore);
       }
       console.info(`${SUCCESS_PREFIX} Success! All checks passed!`);
     });

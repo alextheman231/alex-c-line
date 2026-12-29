@@ -194,4 +194,28 @@ describe("devDependencies can be left out even if error code is 2", () => {
       );
     });
   });
+  test("Ignores ignored dependencies", async () => {
+    await temporaryDirectoryTask(async (temporaryPath) => {
+      await writeFile(
+        path.join(temporaryPath, "package.json"),
+        stringifyJSON({
+          dependencies: {
+            "@alextheman/utility": "^5.1.0",
+            typedoc: "npm:typedoc-ts7@0.28.21",
+            ignored: "file:../ignored",
+          },
+          devDependencies: {
+            eslint: "^10.0.2",
+            ignoredDev: "file:../ignoredDev",
+          },
+        }),
+      );
+
+      const testClient = createAlexCLineTestClient(setDirectory(temporaryPath));
+
+      const { exitCode } =
+        await testClient`package-json check --rules no-file-dependencies --ignore typedoc --ignore ignored --ignore ignoredDev`;
+      expect(exitCode).toBe(0);
+    });
+  });
 });
