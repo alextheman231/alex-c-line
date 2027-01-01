@@ -1,0 +1,17 @@
+name: Update License (Internal)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: 0 0 2 1 *
+
+jobs:
+  update-license:
+    if: ${{ github.repository == 'alextheman231/alex-c-line'}}
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: alextheman231/github-actions/.github/workflows/update-license.yml@ce6057ff7de25562597180eff8092ca9c6fa709a # v14.10.0
+    secrets:
+      APP_PRIVATE_KEY: ${{ secrets.ALEX_UP_BOT_PRIVATE_KEY }}
+    with:
+      CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
